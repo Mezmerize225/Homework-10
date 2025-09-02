@@ -5,13 +5,12 @@ const users = [
   { id: 4, name: null, email: 'no-name@example.com' }
 ];
 
-const searchUsersByName = element => {
-    let userName  = element.forEach( 
-    
-    //     if (element[i].name ) {}
-    )
-    console.log(userName)
-}
+const searchUsersByName = (users, element) => {
+  let userName  = users.filter( isElement => isElement.name && isElement.name.toLowerCase().includes(element))
 
+  // .indexOf(myElement => myElement.name > 1)
+    
+  console.log(userName)
+}
 
 searchUsersByName(users, 'an');

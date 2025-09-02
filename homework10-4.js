@@ -1,16 +1,21 @@
 const wordFrequencyHeatmap = text => {
-let myArray2 = [];   
-    const myArray = text.split(' ').forEach(element => {
+
+    let myArray2 = [];   
+    text.split(' ').forEach(element => {
+
+        const isElement = myArray2.find(item => {
+            return item.word === element   
+        } );
         
-        // if ( myArray2.find(item => {item !== element})) {
-        //     myArray2.push({word: element, count: 1})
-        // }
-        
-        return element
+        if (isElement) {
+            isElement.count += 1;
+        } else {
+            myArray2.push({word: element, count: 1});
+        }
     } )
 
     console.log(myArray2);
-    console.log(myArray);
 }
 
 wordFrequencyHeatmap("hello hello world world world javascript javascript javascript");
+wordFrequencyHeatmap("one two two three three three four");
